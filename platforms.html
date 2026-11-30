@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنصات التعليمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئة ورسمية ومباشرة، صفحة مدرسية تُفتح من شريحة NFC
+   IDEA: امتداد ورقة الستاند المطبوعة، نفس الخلايا الملونة لكن أزرار
+   PICTURE: قائمة الأزرار السبعة نفسها، كل زر بأيقونته ولونه
+   COLOUR and TYPE: فيروزي الوزارة أساس، ولكل منصة لونها؛ IBM Plex Sans Arabic
+   LAYOUT: عمود واحد للجوال: ترويسة، عنوان، 7 أزرار، تذييل */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f7,#0c1716);--card:light-dark(#fff,#13211f);--ink:light-dark(#0f1a19,#e9f2f0);--muted:light-dark(#4b5b59,#a8bab7);--teal:light-dark(#0E7C74,#46c2b6);--line:light-dark(#d5e3e0,#24403c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 28px}
+header{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:3px solid var(--teal)}
+header .logo{background:#fff;border-radius:12px;padding:6px 8px;flex:none}
+header img{height:54px;width:auto;display:block}
+.school{font-weight:700;font-size:16px;line-height:1.4}
+.school small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+h1{font-size:32px;line-height:1.1;margin:22px 0 4px;color:var(--teal);text-wrap:balance}
+.lead{margin:0 0 18px;color:var(--muted)}
+.list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.btn{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--c);color:var(--ink);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{box-shadow:0 6px 18px -8px var(--c)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hex{flex:none;width:54px;height:60px;display:grid;place-items:center;background:var(--t);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex svg{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.name{font-weight:700;font-size:18px;line-height:1.3}
+.desc{font-size:13px;color:var(--muted)}
+.go{margin-inline-start:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--t);color:var(--c)}
+.go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5}
+.btn.off{border-style:dashed;opacity:.65;cursor:default}
+.btn.off:hover{box-shadow:none}
+footer{margin-top:24px;padding-top:12px;border-top:3px solid var(--teal);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:14px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo"><img src="logo.png" alt="شعار وزارة التعليم"></div>
+<div class="school">مدرسة محمد دخيل الحميضي المتوسطة<small>تعليم مكة المكرمة</small></div>
+</header>
+<h1>المنصات التعليمية</h1>
+<p class="lead">اضغط على المنصة اللي تبيها، وتفتح لك مباشرة.</p>
+<ul class="list" id="list"></ul>
+<footer><span>قائد المدرسة: <b>أ. فهد عبدالرحمن ايدي</b></span><span>تصميم: <b>أ. أحمد صالح حلواني</b></span></footer>
+</div>
+<script>
+{
+/* عدّل الروابط من هنا: اترك url فاضي إذا الرابط ما جهز */
+const platforms = [
+  {name:'نور', desc:'نظام نور للإدارة التربوية', url:'https://noor.moe.gov.sa', c:'#D99A00', t:'#FFF4D6', icon:'<circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/>'},
+  {name:'حضوري', desc:'الحضور والانصراف', url:'https://hather-ui.moe.gov.sa', c:'#0288D1', t:'#E1F3FC', icon:'<path d="M6 18a10 10 0 0 1 20 0M9.5 21a6.5 6.5 0 0 1 13 0M13 24a3 3 0 0 1 6 0M4 12a13 13 0 0 1 24 0"/>'},
+  {name:'فارس', desc:'الخدمة الذاتية للموظفين', url:'https://faris.moe.gov.sa', c:'#2E7D32', t:'#E5F3E6', icon:'<rect x="3" y="7" width="26" height="18" rx="3"/><circle cx="10" cy="14" r="3"/><path d="M5.5 22c2-3.5 7-3.5 9 0M17 12h8M17 16h8M17 20h5"/>'},
+  {name:'التحضير الذكي', desc:'تحضير الطلاب', url:'', c:'#6A4FB3', t:'#EEE9F8', icon:'<rect x="7" y="5" width="18" height="24" rx="2"/><rect x="12" y="2.5" width="8" height="5" rx="1.5"/><path d="M11 14l2 2 4-4M11 22l2 2 4-4M20 15h2M20 23h2"/>'},
+  {name:'منصة القائد الذكي', desc:'', url:'', c:'#E0662B', t:'#FDEBE1', icon:'<circle cx="16" cy="18" r="4.5"/><path d="M8 29c0-5 3.5-7 8-7s8 2 8 7M16 3l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/>'},
+  {name:'بوابة التعليم', desc:'', url:'', c:'#283593', t:'#E6E8F5', icon:'<path d="M16 6l13 6-13 6-13-6zM9 15v6c4 3.5 10 3.5 14 0v-6M29 12v7"/>'},
+  {name:'منصة إنجازي', desc:'', url:'', c:'#C2185B', t:'#FBE4EE', icon:'<path d="M10 4h12v6a6 6 0 0 1-12 0zM10 6H6a4 4 0 0 0 4 6M22 6h4a4 4 0 0 1-4 6M16 16v5M11 28h10M12.5 21h7v7h-7z"/>'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+document.getElementById('list').innerHTML = platforms.map(p => {
+  const inner = `<span class="hex"><svg viewBox="0 0 32 32" aria-hidden="true">${p.icon}</svg></span>
+    <span><span class="name">${esc(p.name)}</span>${p.url ? (p.desc ? `<span class="desc" style="display:block">${esc(p.desc)}</span>` : '') : '<span class="desc" style="display:block">الرابط يُضاف قريباً</span>'}</span>
+    <span class="go">${arrow}</span>`;
+  const style = `--c:${p.c};--t:${p.t}`;
+  return p.url
+    ? `<li><a class="btn" style="${style}" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a></li>`
+    : `<li><div class="btn off" style="${style}" aria-disabled="true">${inner}</div></li>`;
+}).join('');
+}
+</script>
+</body>
+</html>
