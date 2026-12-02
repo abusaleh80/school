@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# الرابط الرئيسي يفتح صفحة المنصات
+[[redirects]]
+  from = "/"
+  to = "/platforms.html"
+  status = 200
